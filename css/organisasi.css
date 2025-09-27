@@ -1,0 +1,529 @@
+ /* General Styling */
+        :root {
+            --bg-dark-blue: #0A285D;
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --background-color: #f4f7f6;
+            --card-bg-color: #ffffff;
+            --text-color: #333;
+            --text-white: #FFFFFF;
+            --light-text-color: #ecf0f1;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-bar {
+            background-color: #8A0000; /* Warna merah tua */
+            padding: 10px 0;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link img {
+            height: 60px;
+            display: block;
+        }
+
+        .top-bar-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #ffffff;
+            font-size: 1.4rem;
+        }
+
+        .top-bar-icons i {
+            cursor: pointer;
+        }
+
+        .main-nav {
+            background-color: #d13e3e; 
+            padding: 8px 0;
+        }
+
+        .main-nav .nav-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-nav .nav-links a {
+            text-decoration: none;
+            color: #000000; 
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav .nav-links a:hover {
+            color: #ffffff;
+        }
+        
+        .main-nav .nav-links a.active {
+            font-weight: 700;
+            color: #000000;
+        }
+
+/* Hero Section Halaman Organisasi */
+        .hero-section {
+            color: #ffffff;
+            text-align: center;
+            padding: 4rem 0;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: fadeIn 1s ease-in-out;
+            transition: background-image 1s ease-in-out; 
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            background: #ffffff; /* Gradasi warna */
+            -webkit-background-clip: text; /* Menggunakan gradasi pada teks */
+            background-clip: text; /* Untuk browser lain yang mendukung */
+            color: transparent; /* Membuat teks transparan agar gradasi terlihat */
+        }
+        /* Hero Section untuk Halaman Dataset */
+    .hero-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6); /* Lapisan transparan yang gelap */
+        z-index: 1; /* Menempatkan lapisan ini di bawah konten */
+        }
+
+        /* Menambahkan padding dan posisi konten */
+        .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 20px;
+        text-align: center;
+        }
+
+        .search-form {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-form input {
+            flex-grow: 1;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-form button {
+            border: none;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero-banner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1; /* Let the content be on top */
+        }
+
+        .hero-banner .hero-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            animation: fadeInOut 15s infinite; /* Animation for fading between images */
+        }
+
+        .hero-banner .hero-img:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .hero-banner .hero-img:nth-child(2) {
+            animation-delay: 5s;
+        }
+
+        .hero-banner .hero-img:nth-child(3) {
+            animation-delay: 10s;
+        }
+
+        /* === Animation for image transition === */
+        @keyframes fadeInOut {
+            0%, 100% {
+                opacity: 0;
+            }
+            33% {
+                opacity: 1;
+            }
+            66% {
+                opacity: 0;
+            }
+        }
+
+        /* Organisation List */
+        .organisation-list {
+            padding: 60px 20px;
+        }
+
+        .sort-bar {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+
+        .sort-bar select {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--card-bg-color);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.5s ease, transform 0.5s ease;
+            cursor: pointer;
+            opacity: 0; 
+            transform: translateY(20px);
+        }
+        .card i, .card img {
+            width: 100px;
+            height: 100px;
+            font-size: 50px; /* untuk ikon font awesome */
+            display: block;
+            margin: 0 auto 10px auto; /* center dan beri jarak ke judul */
+            object-fit: contain; /* untuk gambar agar proporsional */
+        }
+
+        /* Animation class to be added by JS */
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card img {
+            max-width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            min-height: 4.5em; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card p {
+            color: #777;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #d13e3e;
+            color: #01060b;
+            padding-top: 3rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding-bottom: 2rem;
+        }
+        .footer-logo {
+            height: 70px;
+        }
+        .footer-column h4 {
+            color: #000000;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-column ul a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        .footer-column ul a:hover {
+            color: #000000;
+        }
+        .partner-logo {
+            max-width: 100px;
+            margin-bottom: 10px;
+        }
+        .footer-copyright {
+            background-color: #d7cfcf;
+            text-align: center;
+            padding: 1rem 0;
+            font-size: 0.8rem;
+        }
+        /* Tambahkan style ini */
+        .footer-column .partner-logos {
+            display: flex;
+            flex-direction: column; /* Membuat item sejajar ke bawah */
+            gap: 15px;             /* Memberi jarak antar logo */
+        }
+
+        /* Ubah style yang sudah ada ini */
+        .partner-logo {
+            max-width: 80px; /* Kecilkan ukuran gambar (bisa disesuaikan) */
+            /* margin-bottom dihapus karena sudah digantikan oleh 'gap' */
+        }
+        /* ========== MODE MALAM (DARK MODE) ========== */
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        body.dark-mode .card {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+        }
+        body.dark-mode .card p {
+            color: #aaa;
+        }
+        body.dark-mode .main-nav {
+             background-color: #2a2a2a;
+        }
+        body.dark-mode .main-nav .nav-links a {
+             color: #e0e0e0;
+        }
+        body.dark-mode .footer {
+            background-color: #1e1e1e;
+        }
+        body.dark-mode .footer-copyright {
+            background-color: #121212;
+        }
+        body.dark-mode .sort-bar select {
+            background-color: #2a2a2a;
+            color: #e0e0e0;
+            border-color: #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-nav .nav-links {
+                display: none;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+                /* Smooth scroll untuk pengalaman naik-turun yang halus */
+        html {
+        scroll-behavior: smooth;
+        }
+
+        /* Tombol Back to Navbar / Back to Top */
+        .back-to-nav {
+        position: fixed;
+        right: 18px;
+        bottom: 22px;
+        width: 46px;
+        height: 46px;
+        border-radius: 999px;
+        border: 1px solid var(--border-color);
+        background: #b38f8f;
+        color: var(--text-dark);
+        display: grid;
+        place-items: center;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity .25s ease, transform .25s ease, background-color .25s ease, color .25s ease;
+        z-index: 1500;
+        }
+
+        .back-to-nav:hover {
+        transform: translateY(0);
+        }
+
+        /* Saat terlihat */
+        .back-to-nav.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        }
+
+        /* Dark mode support */
+        body.dark-mode .back-to-nav {
+        background: #1e1e1e;
+        color: #f5f5f5;
+        border-color: #333;
+        }
+
+        /* Sentuhan mobile */
+        @media (max-width: 576px) {
+        .back-to-nav {
+            right: 14px;
+            bottom: 18px;
+            width: 44px;
+            height: 44px;
+        }
+        }
+        /* Aksesibilitas: teks hanya untuk pembaca layar */
+        .sr-only {
+        position: absolute !important;
+        width: 1px; height: 1px;
+        padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0,0,0,0);
+        white-space: nowrap; border: 0;
+        }
+
+        /* Sembunyikan tombol saat modal aktif agar tidak tab-focus */
+        .modal-overlay.active ~ .back-to-nav {
+        display: none;
+        }
+        /* ===== Pagination ===== */
+        .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 28px;
+        user-select: none;
+        flex-wrap: wrap;
+        }
+
+        .pagination .page-btn,
+        .pagination .page-num,
+        .pagination .ellipsis {
+        min-width: 38px;
+        height: 38px;
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: #fff;
+        color: #333;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .95rem;
+        cursor: pointer;
+        transition: transform .15s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+        }
+
+        .pagination .page-btn:hover,
+        .pagination .page-num:hover {
+        transform: translateY(-1px);
+        }
+
+        .pagination .page-num.active {
+        background: #111;      /* sesuai contoh: kotak gelap */
+        color: #fff;
+        border-color: #111;
+        font-weight: 600;
+        }
+
+        .pagination .page-btn.disabled {
+        opacity: .45;
+        pointer-events: none;
+        }
+
+        .pagination .ellipsis {
+        border: 0;
+        background: transparent;
+        cursor: default;
+        }
+
+        /* Dark mode support */
+        body.dark-mode .pagination .page-btn,
+        body.dark-mode .pagination .page-num {
+        background: #1e1e1e;
+        color: #e0e0e0;
+        border-color: #333;
+        }
+        body.dark-mode .pagination .page-num.active {
+        background: #000;
+        border-color: #000;
+        color: #fff;
+        }
+
+

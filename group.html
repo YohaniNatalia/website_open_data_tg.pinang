@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grup - Open Data Tanjung Pinang</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/group.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <a href="index.html" class="logo-link">
+                <img src="Images/Screenshot_2025-08-09_093422-removebg-preview.png" alt="Open Data Logo">
+            </a>
+            <div class="top-bar-icons">
+                <i class="fas fa-sun" id="themeToggle"></i>
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </div>
+        </div>
+    </div>
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="dataset.html">Dataset</a></li>
+                <li><a href="organisasi.html">Organisasi</a></li>
+                <li><a href="group.html" class="active">Grup</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="ketentuan_pengguna.html">Ketentuan Pengguna</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<main>
+<section class="hero-section">
+    <div class="hero-content">
+        <h1>Grup Perangkat Daerah</h1>
+        <p class="hero-description">
+            Grup bertujuan untuk membuat dan mengelola dataset. Dapat juga digunakan untuk membuat katalog dataset untuk proyek tertentu, atau pada tema tertentu, atau sebagai cara yang sangat sederhana dalam membantu menemukan dan menelusuri dataset yang dipublikasikan.
+        </p>
+        <form class="search-form" id="main-search-form">
+            <input type="search" id="main-search-input" placeholder="Cari Dataset...">
+            <button type="submit"><i class="fa-solid fa-search"></i></button>
+        </form>
+    </div>
+    <div class="hero-banner">
+        <img class="hero-img" src="Images\DJI_0961.JPG" alt="Hero Image 1">
+        <img class="hero-img" src="Images/gedung-gonggong-2.jpg" alt="Hero Image 2">
+        <img class="hero-img" src="Images/168059482.webp" alt="Hero Image 3">
+    </div>
+</section>
+
+    <section class="group-list-section container">
+        <div class="sort-bar">
+            <label for="sort">Urut Berdasarkan:</label>
+            <select name="sort" id="sort">
+                <option value="name-asc">Nama Ascending</option>
+                <option value="name-desc">Nama Descending</option>
+                <option value="dataset-count">Jumlah Dataset</option>
+            </select>
+        </div>
+
+<!-- Ganti bagian grid-container dengan kode berikut -->
+<div class="grid-container" id="groupGrid">
+    <div class="card" data-name="Ekonomi" data-count="32">
+        <img src="Images/1.png" alt="Icon Ekonomi">
+        <h3>Ekonomi</h3>
+        <p>32 Dataset</p>
+    </div>
+    <div class="card" data-name="Infrastruktur" data-count="23">
+        <img src="Images/6.png" alt="Icon Infrastruktur">
+        <h3>Infrastruktur</h3>
+        <p>23 Dataset</p>
+    </div>
+    <div class="card" data-name="Kependudukan" data-count="15">
+        <img src="Images/7.png" alt="Icon Kependudukan">
+        <h3>Kependudukan</h3>
+        <p>15 Dataset</p>
+    </div>
+    <div class="card" data-name="Kesehatan" data-count="25">
+        <img src="Images/5.png" alt="Icon Kesehatan">
+        <h3>Kesehatan</h3>
+        <p>25 Dataset</p>
+    </div>
+    <div class="card" data-name="Pariwisata & Kebudayaan" data-count="21">
+        <img src="Images/6.png" alt="Icon Pariwisata">
+        <h3>Pariwisata & Kebudayaan</h3>
+        <p>21 Dataset</p>
+    </div>
+    <div class="card" data-name="Pemerintah" data-count="20">
+        <img src="Images/4.png" alt="Icon Pemerintah">
+        <h3>Pemerintah</h3>
+        <p>20 Dataset</p>
+    </div>
+    <div class="card" data-name="Lingkungan Hidup" data-count="9">
+        <img src="Images/6.png" alt="Icon Lingkungan">
+        <h3>Lingkungan Hidup</h3>
+        <p>9 Dataset</p>
+    </div>
+    <div class="card" data-name="Ketenagakerjaan" data-count="8">
+        <img src="Images/6.png" alt="Icon Ketenagakerjaan">
+        <h3>Ketenagakerjaan</h3>
+        <p>8 Dataset</p>
+    </div>
+    <div class="card" data-name="TPID" data-count="13">
+        <img src="Images/Logo TPID.png" alt="Icon TPID">
+        <h3>TPID</h3>
+        <p>13 Dataset</p>
+    </div>
+    <div class="card" data-name="Sosial" data-count="14">
+        <img src="Images/2.png" alt="Icon Sosial">
+        <h3>Sosial</h3>
+        <p>14 Dataset</p>
+    </div>
+    <div class="card" data-name="Pendidikan" data-count="18">
+        <img src="Images/6.png" alt="Icon Pendidikan">
+        <h3>Pendidikan</h3>
+        <p>18 Dataset</p>
+    </div>
+</div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <div class="footer-column">
+            <img src="Images\Screenshot_2025-08-09_093422-removebg-preview.png" alt="Open Data Logo" class="footer-logo">
+        </div>
+        <div class="footer-column">
+            <h4>Mitra</h4>
+            <ul>
+                <li><a href="#">#Satu Government Indonesia</a></li>
+                <li><a href="#">#Satu Data Indonesia</a></li>
+                <li><a href="#">#Badan Otoritas Geospasial</a></li>
+                <li><a href="#">#Badan Pusat Statistik (BPS)</a></li>
+                <li><a href="#">#BPS Kepulauan Riau</a></li>
+                <li><a href="#">#BPS Kota Tanjungpinang</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Atribusi</h4>
+            <ul>
+                <li><a href="#">#CKAN</a></li>
+                <li><a href="#">#Open Knowledge Foundation</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Partners</h4>
+            <div class="partner-logos">
+                <img src="Images\image-removebg-preview (1).png" alt="CKAN Logo" class="partner-logo">
+                <img src="Images\download-removebg-preview.png" alt="Diskominfo Logo" class="partner-logo">
+                <img src="Images\logo_tanjung_pinang-removebg-preview.png" alt="Tj.Pinang Logo" class="partner-logo">
+            </div>
+        </div>
+    </div> <div class="footer-copyright">
+        <p>© 2025 Dinas Komunikasi dan Informatika Kota Tanjungpinang_KP_UMRAH_TEKNIK_INFORMATIKA</p>
+    </div>
+</footer>
+
+<!-- Tombol Ke Atas -->
+<button id="backToNav" class="back-to-nav" aria-label="Kembali ke navbar" title="Kembali ke Navbar">
+  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  <span class="sr-only">Kembali ke atas</span>
+</button>
+
+<script src="js/group.js"></script>
+
+</body>
+</html>

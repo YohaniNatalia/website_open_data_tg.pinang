@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organisasi Perangkat Daerah - Open Data</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/organisasi.css">
+    
+</head>
+<body>
+
+<header class="header">
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <a href="index.html" class="logo-link">
+                <img src="Images/Screenshot_2025-08-09_093422-removebg-preview.png" alt="Open Data Logo">
+            </a>
+            <div class="top-bar-icons">
+                <i class="fas fa-sun" id="themeToggle"></i>
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </div>
+        </div>
+    </div>
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="dataset.html">Dataset</a></li>
+                <li><a href="organisasi.html" class="active">Organisasi</a></li>
+                <li><a href="group.html">Grup</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="ketentuan_pengguna.html">Ketentuan Pengguna</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Organisasi Perangkat Daerah</h1>
+                <form class="search-form" id="main-search-form">
+                <input type="search" id="main-search-input" placeholder="Cari Dataset...">
+                <button type="submit"><i class="fa-solid fa-search"></i></button>
+            </form>
+            </div>
+                <div class="hero-banner">
+                <img class="hero-img" src="Images\Kantor-Wali-Kota-Tanjungpinang.jpg" alt="Hero Image 1">
+                <img class="hero-img" src="Images\Tri_Susilo-Ekonomi_Bangkit_Tugu_Sirih-_Juara_Favorit.JPG" alt="Hero Image 2">
+                <img class="hero-img" src="Images\org_9e173055c90b374f_1699241700000.jpg" alt="Hero Image 3">
+            </div>
+        </section>
+
+        <section class="organisation-list">
+            <div class="container">
+                <div class="sort-bar">
+                    <label for="sort">Urut Berdasarkan:</label>
+                    <select name="sort" id="sort">
+                        <option value="name-asc">Nama Ascending</option>
+                        <option value="name-desc">Nama Descending</option>
+                        <option value="dataset-count">Jumlah Dataset</option>
+                    </select>
+                </div>
+
+                <div class="grid-container">
+                     <div class="card" id="BKPSDM">
+                        <i class="fas fa-building"></i>
+                        <h3>Badan Kepegawaian dan Pengembangan Sumber Daya Manusia</h3>
+                        <p>11 Dataset</p>
+                    </div>
+                    <div class="card" id="BadanKesatuanBangsaDanPolitik">
+                        <i class="fas fa-building" ></i>
+                        <h3>Badan Kesatuan Bangsa dan Politik</h3>
+                        <p>11 Dataset</p>
+                    </div>
+                     <div class="card" id="BadanPenanggulanganBencanaDaerah">
+                        <img src="Images\BadanPenanggulanganBencana.jpg" alt="Logo BPBD" style="width: 100px; height: 100px;">
+                        <h3>Badan Penanggulangan Bencana Daerah</h3>
+                        <p>11 Dataset</p>
+                    </div>
+                    <div class="card" id="DinasPariwisata">
+                        <i class="fas fa-building"></i>
+                        <h3>Dinas Pariwisata</h3>
+                        <p>21 Dataset</p>
+                    </div>
+                    <div class="card" id="DinasKesehatan">
+                        <i class="fas fa-building"></i>                        
+                        <h3>Dinas Kesehatan</h3>
+                        <p>15 Dataset</p>
+                    </div>
+                    <div class="card" id="DinasLingkunganHidup">
+                        <img src="Images\DinasLingkunganHidup.jpg" alt="Logo BPBD" style="width: 100px; height: 100px;">
+                        <h3>Dinas Lingkungan Hidup</h3>
+                        <p>9 Dataset</p>
+                    </div>
+                    <div class="card"id="PDAMTirtaKepri">
+                        <i class="fas fa-tint"></i>
+                        <h3>PDAM Tirta Kepri</h3>
+                        <p>5 Dataset</p>
+                    </div>
+                    <div class="card" id="DinasPendidikan">
+                        <img src="Images\DinasPendidikan.jpeg" alt="Logo BPBD" style="width: 100px; height: 100px;">
+                        <h3>Dinas Pendidikan</h3>
+                        <p>18 Dataset</p>
+                    </div>
+                     <div class="card" id="KanwilKemenkumham">
+                        <i class="fas fa-gavel"></i>
+                        <h3>Kanwil Kemenkumham</h3>
+                        <p>7 Dataset</p>
+                    </div>
+                    <div class="card" id="DinasPerhubungan">
+                        <img src="Images\Dishub.jpg" alt="Logo BPBD" style="width: 100px; height: 100px;">
+                        <h3>Dinas Perhubungan</h3>
+                        <p>12 Dataset</p>
+                    </div>
+                    <div class="card" id="DinasSosial">
+                        <img src="Images\dinsos.png" alt="Logo BPBD" style="width: 100px; height: 100px;">
+                        <h3>Dinas Sosial</h3>
+                        <p>14 Dataset</p>
+                    </div>
+                     <div class="card" id="SekretariatDaerah">
+                        <i class="fas fa-city"></i>
+                        <h3>Sekretariat Daerah</h3>
+                        <p>25 Dataset</p>
+                    </div>
+            </div>
+        </section>
+    </main>
+    
+<footer class="footer">
+    <div class="container footer-content">
+        <div class="footer-column">
+            <img src="Images\Screenshot_2025-08-09_093422-removebg-preview.png" alt="Open Data Logo" class="footer-logo">
+        </div>
+        <div class="footer-column">
+            <h4>Mitra</h4>
+            <ul>
+                <li><a href="#">#Satu Government Indonesia</a></li>
+                <li><a href="#">#Satu Data Indonesia</a></li>
+                <li><a href="#">#Badan Otoritas Geospasial</a></li>
+                <li><a href="#">#Badan Pusat Statistik (BPS)</a></li>
+                <li><a href="#">#BPS Kepulauan Riau</a></li>
+                <li><a href="#">#BPS Kota Tanjungpinang</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Atribusi</h4>
+            <ul>
+                <li><a href="#">#CKAN</a></li>
+                <li><a href="#">#Open Knowledge Foundation</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Partners</h4>
+            <div class="partner-logos">
+                <img src="Images\image-removebg-preview (1).png" alt="CKAN Logo" class="partner-logo">
+                <img src="Images\download-removebg-preview.png" alt="Diskominfo Logo" class="partner-logo">
+                <img src="Images\logo_tanjung_pinang-removebg-preview.png" alt="Tj.Pinang Logo" class="partner-logo">
+            </div>
+        </div>
+    </div> <div class="footer-copyright">
+        <p>© 2025 Dinas Komunikasi dan Informatika Kota Tanjungpinang_KP_UMRAH_TEKNIK_INFORMATIKA</p>
+    </div>
+</footer>
+
+<!-- Tombol Ke Atas -->
+<button id="backToNav" class="back-to-nav" aria-label="Kembali ke navbar" title="Kembali ke Navbar">
+  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  <span class="sr-only">Kembali ke atas</span>
+</button>
+    <script src="js/organisasi.js"></script>
+</body>
+</html>

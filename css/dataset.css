@@ -1,0 +1,584 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        /* ==============================================
+           VARIABEL WARNA & PENGATURAN DASAR
+           ============================================== */
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #1976d2;
+            --background-color: #f4f6f9;
+            --surface-color: #ffffff;
+            --text-color: #333333;
+            --muted-text-color: #6c757d;
+            --border-color: #e0e0e0;
+            --header-bg: #001f3f; /* Biru navy sangat gelap */
+            --bg-dark-blue: #1a365d; /* Dark blue for footer */
+            --text-white: #ffffff;
+            --green-tag: #e8f5e9;
+            --green-tag-text: #2e7d32;
+            --blue-tag: #e3f2fd;
+            --blue-tag-text: #1565c0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* ==============================================
+           HEADER (Sesuai index.html)
+           ============================================== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-bar {
+            background-color: #8A0000; /* Warna merah tua */
+            padding: 10px 0;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link img {
+            height: 60px;
+            display: block;
+        }
+
+        .top-bar-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #ffffff;
+            font-size: 1.4rem;
+        }
+
+        .top-bar-icons i {
+            cursor: pointer;
+        }
+
+        .main-nav {
+            background-color: #d13e3e; 
+            padding: 8px 0;
+        }
+
+        .main-nav .nav-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5rem; /* Jarak antar menu */
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-nav .nav-links a {
+            text-decoration: none;
+            color: #000000; 
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a.active {
+            color: #000000;
+            font-weight: 700;
+        }
+
+        /* ==============================================
+           KONTEN HALAMAN DATASET
+           ============================================== */
+
+        /* Hero Section Halaman Dataset */
+        .hero-section {
+            color: #ffffff;
+            text-align: center;
+            padding: 4rem 0;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: fadeIn 1s ease-in-out;
+            transition: background-image 1s ease-in-out; 
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            background: #ffffff; /* Gradasi warna */
+            -webkit-background-clip: text; /* Menggunakan gradasi pada teks */
+            background-clip: text; /* Untuk browser lain yang mendukung */
+            color: transparent; /* Membuat teks transparan agar gradasi terlihat */
+        }
+        /* Hero Section untuk Halaman Dataset */
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Lapisan transparan yang gelap */
+            z-index: 1; /* Menempatkan lapisan ini di bawah konten */
+        }
+
+        /* Menambahkan padding dan posisi konten */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .search-form {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-form input {
+            flex-grow: 1;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-form button {
+            border: none;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero-banner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1; /* Let the content be on top */
+        }
+
+        .hero-banner .hero-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            animation: fadeInOut 15s infinite; /* Animation for fading between images */
+        }
+
+        .hero-banner .hero-img:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .hero-banner .hero-img:nth-child(2) {
+            animation-delay: 5s;
+        }
+
+        .hero-banner .hero-img:nth-child(3) {
+            animation-delay: 10s;
+        }
+
+        /* === Animation for image transition === */
+        @keyframes fadeInOut {
+            0%, 100% {
+                opacity: 0;
+            }
+            33% {
+                opacity: 1;
+            }
+            66% {
+                opacity: 0;
+            }
+        }
+
+        /* Layout Konten Utama */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 40px 20px;
+        }
+
+        .filters-sidebar {
+            flex: 1 1 280px;
+            min-width: 250px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .dataset-list-section {
+            flex: 3 1 600px;
+        }
+
+        /* Sidebar Filter */
+        .filter-group {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .filter-title {
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f9fafb;
+        }
+
+        .filter-title i {
+            transition: transform 0.3s ease;
+        }
+
+        .filter-group.collapsed .filter-title i {
+            transform: rotate(-90deg);
+        }
+
+        .filter-list {
+            list-style: none;
+            padding: 0 15px 15px 15px;
+            max-height: 500px;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease, opacity 0.4s ease;
+        }
+
+        .filter-group.collapsed .filter-list {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            opacity: 0;
+        }
+
+        .filter-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+        }
+
+        .filter-list label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            flex: 1;
+            margin-right: 8px;
+        }
+
+        .filter-list input[type="checkbox"] {
+             flex-shrink: 0;
+        }
+
+        .filter-list span {
+            color: var(--muted-text-color);
+            font-size: 0.9em;
+        }
+
+        /* Daftar Dataset */
+        .dataset-list-section h2 {
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .dataset-item {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUpFadeIn 0.5s ease-out forwards;
+        }
+
+        .dataset-item:nth-child(1) { animation-delay: 0.1s; }
+        .dataset-item:nth-child(2) { animation-delay: 0.2s; }
+        .dataset-item:nth-child(3) { animation-delay: 0.3s; }
+
+        .dataset-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .dataset-title {
+            font-size: 1.25em;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .dataset-description {
+            color: var(--muted-text-color);
+            margin-bottom: 15px;
+        }
+
+        .dataset-tags {
+            margin-bottom: 15px;
+        }
+
+        .dataset-tags .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 500;
+            margin-right: 8px;
+        }
+
+        .tag.csv {
+            background-color: var(--green-tag);
+            color: var(--green-tag-text);
+        }
+
+        .tag.xlsx, .tag.word { /* Menggabungkan style untuk tag serupa */
+            background-color: var(--blue-tag);
+            color: var(--blue-tag-text);
+        }
+
+        .dataset-org {
+            color: var(--muted-text-color);
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ==============================================
+           FOOTER (Sesuai index.html)
+           ============================================== */
+        .footer {
+            background-color: #d13e3e;
+            color: #01060b;
+            padding-top: 3rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding-bottom: 2rem;
+        }
+        .footer-logo {
+            height: 70px;
+        }
+        .footer-column h4 {
+            color: #01060b;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-column ul a {
+            color: #01060b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        .footer-column ul a:hover {
+            color: #01060b;
+        }
+        .partner-logo {
+            max-width: 100px;
+        }
+        .footer-copyright {
+            background-color: #d7cfcf;
+            text-align: center;
+            padding: 1rem 0;
+            font-size: 0.8rem;
+        }
+        /* Tambahkan style ini */
+        .footer-column .partner-logos {
+            display: flex;
+            flex-direction: column; /* Membuat item sejajar ke bawah */
+            gap: 15px;             /* Memberi jarak antar logo */
+        }
+
+        /* Ubah style yang sudah ada ini */
+        .partner-logo {
+            max-width: 80px; /* Kecilkan ukuran gambar (bisa disesuaikan) */
+            /* margin-bottom dihapus karena sudah digantikan oleh 'gap' */
+        }
+
+        /* ==============================================
+           ANIMASI KEYFRAMES
+           ============================================== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideUpFadeIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ==============================================
+           MODE MALAM (DARK MODE)
+           ============================================== */
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        body.dark-mode .surface-color, 
+        body.dark-mode .filter-group,
+        body.dark-mode .dataset-item {
+            background-color: #1e1e1e;
+        }
+        body.dark-mode .border-color,
+        body.dark-mode .filter-group,
+        body.dark-mode .dataset-item,
+        body.dark-mode .dataset-list-section h2 {
+            border-color: #333;
+        }
+        body.dark-mode .text-color,
+        body.dark-mode .dataset-title,
+        body.dark-mode .dataset-list-section h2 {
+            color: #f5f5f5;
+        }
+        body.dark-mode .filter-title {
+            background-color: #2a2a2a;
+        }
+        body.dark-mode .main-nav {
+             background-color: #2a2a2a;
+        }
+        body.dark-mode .main-nav .nav-links a {
+             color: #e0e0e0;
+        }
+        body.dark-mode a {
+             color: #64b5f6;
+        }
+        body.dark-mode .footer {
+            background-color: #1e1e1e;
+        }
+        body.dark-mode .footer-copyright {
+            background-color: #121212;
+        }
+                /* Smooth scroll untuk pengalaman naik-turun yang halus */
+        html {
+        scroll-behavior: smooth;
+        }
+
+        /* Tombol Back to Navbar / Back to Top */
+        .back-to-nav {
+        position: fixed;
+        right: 18px;
+        bottom: 22px;
+        width: 46px;
+        height: 46px;
+        border-radius: 999px;
+        border: 1px solid var(--border-color);
+        background: #b38f8f;
+        color: var(--text-dark);
+        display: grid;
+        place-items: center;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity .25s ease, transform .25s ease, background-color .25s ease, color .25s ease;
+        z-index: 1500;
+        }
+
+        .back-to-nav:hover {
+        transform: translateY(0);
+        }
+
+        /* Saat terlihat */
+        .back-to-nav.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        }
+
+        /* Dark mode support */
+        body.dark-mode .back-to-nav {
+        background: #1e1e1e;
+        color: #f5f5f5;
+        border-color: #333;
+        }
+
+        /* Sentuhan mobile */
+        @media (max-width: 576px) {
+        .back-to-nav {
+            right: 14px;
+            bottom: 18px;
+            width: 44px;
+            height: 44px;
+        }
+        }
+        /* Aksesibilitas: teks hanya untuk pembaca layar */
+        .sr-only {
+        position: absolute !important;
+        width: 1px; height: 1px;
+        padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0,0,0,0);
+        white-space: nowrap; border: 0;
+        }
+
+        /* Sembunyikan tombol saat modal aktif agar tidak tab-focus */
+        .modal-overlay.active ~ .back-to-nav {
+        display: none;
+        }
+
